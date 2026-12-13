@@ -19,7 +19,9 @@ Tudo que muda no dia a dia fica em [`src/data/links.json`](src/data/links.json):
 - `brand.instagramUrl` / `brand.websiteUrl`
 - `stores[].url` — Amazon, Shopee, Mercado Livre (ou afiliados)
 
-Depois de editar: salvar → `git push` → Cloudflare republica sozinho.
+Depois de editar: salvar → `npm run build && npx wrangler pages deploy --branch main`.
+O projeto no Cloudflare não está ligado ao GitHub (conferido em 13/12/2026): `git push` guarda o
+código, mas não publica.
 
 ## Deploy no Cloudflare Pages
 
