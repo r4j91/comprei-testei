@@ -6,3 +6,8 @@ pages_build_output_dir = "./dist"
 binding = "GERAR_KV"
 id = "1290b49445fe425cafe53abea4c9121a"
 
+# Vídeos, capas e legendas do /painel. O bucket tem que existir antes do deploy.
+[[r2_buckets]]
+binding = "PAINEL"
+bucket_name = "comprei-testei-painel"
+

@@ -1,3 +1,5 @@
 User-agent: *
 Allow: /
 Disallow: /gerar
+Disallow: /painel
+Disallow: /api/painel

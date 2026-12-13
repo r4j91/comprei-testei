@@ -32,6 +32,13 @@ Depois de editar: salvar → `git push` → Cloudflare republica sozinho.
 4. Em **Custom domains**, adicione o domínio próprio.
 5. No DNS da Cloudflare (ou no registrador, apontando nameservers para a Cloudflare), confirme os registros que o Pages indicar (CNAME/`www` e apex). SSL fica automático.
 
+## Painel (`/painel`)
+
+Página privada com os vídeos e as legendas prontos para postar. Os arquivos ficam no R2 (bucket
+`comprei-testei-painel`, binding `PAINEL` no `wrangler.toml`) e são enviados pelo `./ct publicar`
+da Central Comprei Testei (`../Comprei Testei Central/docs/painel.md`). O bucket precisa existir
+antes do deploy: `npx wrangler r2 bucket create comprei-testei-painel`.
+
 ## Estrutura útil
 
 | Caminho | Função |

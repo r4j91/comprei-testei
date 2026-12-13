@@ -1,0 +1,116 @@
+---
+import '../styles/global.css';
+import Icon from '../components/Icon.astro';
+import Logo from '../components/Logo.astro';
+
+const botao = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-full font-extrabold transition-colors duration-200';
+const botaoBranco = `${botao} flex-1 border border-pink/30 bg-white text-[0.88rem] text-ink hover:bg-[#fffafc]`;
+---
+
+<!doctype html>
+<html lang="pt-BR">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<meta name="robots" content="noindex, nofollow" />
+		<meta name="description" content="Painel privado do Comprei Testei: vídeos e legendas prontos para postar." />
+		<meta name="theme-color" content="#fff5f7" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Itim&family=Nunito:wght@500;600;700;800&display=swap"
+			rel="stylesheet"
+		/>
+		<title>Postar — Comprei Testei</title>
+	</head>
+	<body class="min-h-dvh overflow-x-hidden">
+		<main class="mx-auto w-full max-w-[430px] px-4 pb-10 pt-[max(0.75rem,env(safe-area-inset-top))]">
+			<section id="view-unlock" class="pt-6">
+				<Logo class="max-w-[128px]" />
+				<div class="mt-5 rounded-2xl bg-white px-5 py-6 shadow-[0_3px_8px_rgba(232,76,137,0.12)]">
+					<div class="grid size-11 place-items-center rounded-full bg-blush-soft text-pink">
+						<Icon name="lock" class="size-5" />
+					</div>
+					<h1 class="mt-3 text-[1.35rem] font-extrabold tracking-[-0.02em] text-ink">Entrar</h1>
+					<p class="mt-1.5 text-[0.95rem] font-semibold leading-snug text-muted">
+						Digite a <strong>mesma senha</strong> do Montar o textinho.
+					</p>
+					<form id="form-unlock" class="mt-5 flex flex-col gap-3">
+						<div>
+							<label for="unlock-pin" class="text-[0.85rem] font-extrabold text-ink">Senha</label>
+							<input
+								id="unlock-pin"
+								class="mt-1 block w-full rounded-2xl border border-pink/30 bg-white px-4 py-3 font-semibold text-ink"
+								type="password"
+								name="pin"
+								autocomplete="current-password"
+								required
+							/>
+						</div>
+						<p id="unlock-error" class="text-[0.8rem] font-bold leading-snug text-error" hidden></p>
+						<button class={`${botao} bg-pink text-white hover:bg-pink-deep`} type="submit">Entrar</button>
+					</form>
+				</div>
+			</section>
+
+			<section id="view-app" hidden>
+				<header>
+					<Logo class="!mx-0 max-w-[108px]" />
+					<h1 class="mt-1 text-[1.28rem] font-extrabold tracking-[-0.02em] text-ink">Postar</h1>
+					<p class="mt-0.5 max-w-[36ch] text-[0.88rem] font-semibold leading-snug text-muted">
+						Escolhe o produto e o canal. O vídeo e a legenda já vão prontos.
+					</p>
+				</header>
+				<p id="aviso" class="mt-4 rounded-2xl bg-blush-soft px-3.5 py-3 text-[0.85rem] font-bold leading-snug text-muted" hidden></p>
+				<div id="lista" class="mt-4 flex flex-col gap-3"></div>
+			</section>
+		</main>
+
+		<template id="tpl-produto">
+			<details class="group rounded-2xl bg-white shadow-[0_3px_8px_rgba(232,76,137,0.12)]">
+				<summary class="flex min-h-16 cursor-pointer list-none items-center gap-3 rounded-2xl px-3 py-2.5 [&::-webkit-details-marker]:hidden">
+					<img data-capa class="h-16 w-9 shrink-0 rounded-md bg-blush-soft object-cover" alt="" width="36" height="64" loading="lazy" />
+					<span data-nome class="min-w-0 flex-1 text-[1rem] font-extrabold leading-tight text-ink"></span>
+					<Icon name="arrow" class="size-4 shrink-0 text-pink transition-transform duration-200 group-open:rotate-90" />
+				</summary>
+				<div class="px-3 pb-3.5">
+					<video data-video class="mx-auto max-h-80 rounded-xl bg-ink" controls playsinline preload="none"></video>
+					<div data-canais class="mt-3 flex flex-wrap gap-1.5" role="group" aria-label="Canal"></div>
+					<p
+						data-legenda
+						class="mt-3 whitespace-pre-wrap break-words rounded-[1.15rem_1.15rem_1.15rem_0.35rem] bg-[#d9fdd3] px-3.5 py-3 text-[0.92rem] font-semibold leading-snug text-ink"
+					>
+					</p>
+					<button
+						data-compartilhar
+						class={`${botao} mt-3 w-full bg-wa text-white shadow-[0_4px_14px_rgba(18,140,126,0.28)] hover:bg-wa-deep disabled:opacity-45`}
+						type="button"
+					>
+						<Icon name="whatsapp" class="size-5" />
+						Compartilhar vídeo
+					</button>
+					<div class="mt-2 flex gap-2">
+						<button data-copiar class={botaoBranco} type="button">
+							<Icon name="copy" class="size-4 text-pink" />
+							Copiar legenda
+						</button>
+						<a data-baixar class={botaoBranco} download>Baixar vídeo</a>
+					</div>
+					<p data-status class="mt-2 min-h-5 text-center text-[0.8rem] font-bold leading-snug text-muted" aria-live="polite"></p>
+				</div>
+			</details>
+		</template>
+
+		<template id="tpl-canal">
+			<button
+				class="min-h-11 rounded-full border border-pink/25 bg-white px-3.5 text-[0.82rem] font-extrabold text-ink transition-colors duration-200 aria-pressed:border-pink aria-pressed:bg-blush-soft"
+				type="button"
+				aria-pressed="false"></button>
+		</template>
+
+		<script>
+			import '../scripts/painel';
+		</script>
+	</body>
+</html>
