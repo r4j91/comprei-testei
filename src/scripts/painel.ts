@@ -1,4 +1,4 @@
-import { isUnlocked, unlock } from '../lib/gerar-storage';
+import { getPinHash, hashPin } from '../lib/gerar-storage';
 
 type Produto = {
 	n: number;
@@ -130,13 +130,36 @@ async function compartilhar(produto: Produto, legenda: string, status: (texto: s
 	}
 }
 
+const LIBERADO = 'ct.painel.liberado';
+
+/**
+ * Vale a senha guardada neste aparelho ou qualquer uma que já tenha configurações salvas pelo /gerar.
+ * Não usa o `unlock` do /gerar: ele grava a primeira senha digitada no aparelho, e um erro de digitação
+ * ou uma senha antiga de teste trancava o painel com "Senha incorreta" para a senha certa.
+ */
+async function conferir(senha: string): Promise<string | null> {
+	if (senha.trim().length < 4) return 'A senha precisa de pelo menos 4 caracteres.';
+	const hash = await hashPin(senha);
+	if (hash === getPinHash()) return null;
+	try {
+		const resposta = await fetch(`/api/settings?pinHash=${hash}`, { cache: 'no-store' });
+		if (resposta.status === 200) return null;
+		if (resposta.status === 204) return 'Senha incorreta. É a mesma do Montar o textinho.';
+	} catch {
+		// cai no recado de baixo
+	}
+	return 'Não deu para conferir a senha. Confere a internet e tenta de novo.';
+}
+
 $<HTMLFormElement>('form-unlock').addEventListener('submit', async (evento) => {
 	evento.preventDefault();
-	const erro = await unlock($<HTMLInputElement>('unlock-pin').value);
+	const erro = await conferir($<HTMLInputElement>('unlock-pin').value);
 	$('unlock-error').textContent = erro ?? '';
 	$('unlock-error').hidden = !erro;
-	if (!erro) mostrarApp();
+	if (erro) return;
+	sessionStorage.setItem(LIBERADO, '1');
+	mostrarApp();
 });
 
-if (isUnlocked()) mostrarApp();
+if (sessionStorage.getItem(LIBERADO)) mostrarApp();
 else $<HTMLInputElement>('unlock-pin').focus();
